@@ -55,7 +55,7 @@ npm.cmd run check      # lint → build → test
 | --- | --- |
 | `npm run lint` | 0 errors. ~10 `no-unused-vars` warnings are known and tolerated (see below). |
 | `npm run build` | Produces `dist/ui.js`, `dist/ui.css`, `dist/cairo/viewer.js` and hashed chunks. |
-| `npm test` | All suites pass (`node --test tests/`). |
+| `npm test` | All suites pass (`node --test "tests/**/*.test.mjs"`). |
 
 ### About the lint warnings
 

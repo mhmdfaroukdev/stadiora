@@ -24,7 +24,7 @@
     "build": "node scripts/copy.mjs && esbuild client/src/main.jsx --bundle --minify --outfile=dist/ui.js && tailwindcss -i client/src/ui.css -o dist/ui.css --minify && esbuild client/src/stadium/cairo.js --bundle --format=esm --splitting --minify --outdir=dist/cairo --entry-names=viewer --chunk-names=[name]-[hash]",
     "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "lint": "eslint .",
-    "test": "node --test tests/",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "shots": "node tools/screenshot.mjs",
     "check": "npm run lint && npm run build && npm run test"
   },

@@ -47,6 +47,17 @@
 
 ---
 
+> **Demo status — under active development.**
+> STADIORA is a work in progress and this repository publishes the current
+> **demo** of the experience. The 3D stadium viewer, seat preview, tours,
+> lighting and LIVE mode are functional today, while ticketing, accounts,
+> payment and additional venues are **not implemented yet**. Expect breaking
+> changes between updates. See [Roadmap](#roadmap) for what is planned and
+> [Current limitations](#current-limitations) for what the demo intentionally
+> does not do.
+
+---
+
 ## Table of contents
 
 - [Overview](#overview)

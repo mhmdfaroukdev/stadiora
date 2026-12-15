@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ar"><head><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>مدرّج | استاد القاهرة الدولي</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="../back.css"></head>
+<body>
+  <canvas id="stage" aria-label="استاد القاهرة ثلاثي الأبعاد، اختار قطاع للمعاينة"></canvas>
+
+  <header class="top">
+    <a href="../" style="color:white;text-decoration:none;font-weight:900" aria-label="العودة للرئيسية">⌂ الرئيسية</a>
+    <div class="top__title">
+      <p class="eyebrow">معاينة تقديرية</p>
+      <h1>استاد القاهرة الدولي</h1>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button class="chip" id="btnLight" type="button" aria-pressed="false">ليل</button>
+    <button class="chip s360back" id="btnBack" type="button" dir="rtl">رجوع</button>
+  </div>
+
+  <div class="sectorcard" id="sectorcard" hidden=""></div>
+  <aside class="panel" id="panel" hidden="" aria-live="polite"></aside>
+  <div class="hint" id="hint">اختار قطاع</div>
+  <div class="tooltip" id="tooltip" hidden=""></div>
+  <div class="loading" id="loading" dir="ltr"><div class="portal"></div><div class="introTitle"><small>WELCOME TO</small><span>A WORLD-CLASS</span><strong>STADIUM</strong><small>EXPLORE · EXPERIENCE · BOOK</small></div><div class="entrance">CAIRO INTERNATIONAL</div><div class="beam"></div><div class="progress">جاري تجهيز استاد القاهرة…</div></div>
+
+<link rel="modulepreload" href="viewer.js">
+<script type="module">
+const live=new URLSearchParams(location.search).has('live')
+if(live&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+ try{const flight=await import('./descent.js');await flight.approach}catch(e){console.warn(e)}
+}
+await import('./viewer.js')
+</script></body></html>

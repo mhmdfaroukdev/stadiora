@@ -1,0 +1,34 @@
+{
+  "name": "stadiora",
+  "private": true,
+  "description": "Immersive 3D stadium exploration and interactive seat preview platform.",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "compression": "^1.8.2",
+    "esbuild": "^0.28.2",
+    "express": "^5.3.0",
+    "lucide-react": "^1.91.0",
+    "mongodb": "^7.10.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.170.0"
+  },
+  "scripts": {
+    "start": "node server/start.mjs --open",
+    "dev": "npm run build && node --env-file-if-exists=.env server/api.mjs --open --watch-client",
+    "server": "node --env-file-if-exists=.env server/api.mjs",
+    "build": "node scripts/copy.mjs && esbuild client/src/main.jsx --bundle --minify --outfile=dist/ui.js && tailwindcss -i client/src/ui.css -o dist/ui.css --minify && esbuild client/src/stadium/cairo.js --bundle --format=esm --splitting --minify --outdir=dist/cairo --entry-names=viewer --chunk-names=[name]-[hash]",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "lint": "eslint .",
+    "test": "node --test tests/",
+    "shots": "node tools/screenshot.mjs",
+    "check": "npm run lint && npm run build && npm run test"
+  },
+  "devDependencies": {
+    "eslint": "^10.17.0"
+  }
+}

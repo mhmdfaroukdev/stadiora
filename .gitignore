@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output (regenerate with `npm run build`)
+dist/
+
+# Local runtime binary — keep runtime/LICENSE.txt, drop the executable
+runtime/node.exe
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
